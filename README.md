@@ -1,18 +1,36 @@
 # Finding Desk
 
-在浏览器管理合成报告。演示按字节去重、乱序处理、人工解决、重新发现与历史审计。仅允许目录中的 6 个虚构应用和 8 条模拟规则。没有扫描、抓取或执行上传内容的功能。
+A small browser-based tool for managing simulated vulnerability findings. I built this project to demonstrate how report deduplication, out-of-order imports, manual resolution, reopening, and finding history can be handled in a vulnerability management workflow.
+
+The project uses 6 fictional applications and 8 predefined rules. It doesn't scan anything, crawl websites, or execute uploaded content.
 
 ![Local overview](docs/evidence/overview.png)
 
-## Windows 快速启动
+## Quick Start (Windows)
 
-安装标准版 **Python 3.13 x64** 和 Python Launcher 后，先解压整个项目，再双击 **Start_Local.cmd**。脚本仅使用 offline/windows-x64 的依赖，创建项目内的 .venv、运行本地测试并启动服务。看到服务启动提示后打开 http://127.0.0.1:8765 。首次导入 demo/A.json，处理并解决 Checkout 的 Access review。保持服务运行，双击 **Generate_Followup.cmd** 并按键确认，然后导入 demo/B.json。演示结束后在服务窗口按 Ctrl+C 退出。
+Make sure you have **Python 3.13 x64** and Python Launcher installed.
 
-离线脚本针对标准 Windows x64 CPython 3.13。已检查 wheel 解析，尚未在原生 Windows 上运行。其他平台按下方命令安装。两种启动方式任选一种。
+1. Extract the entire project.
+2. Double-click **Start_Local.cmd**.
+3. Wait for the server to start, then open http://127.0.0.1:8765.
+4. Import `demo/A.json`.
+5. Start working on the Access review finding under Checkout and mark it as resolved.
+6. Keep the server running, double-click **Generate_Followup.cmd**, and follow the prompt.
+7. Import `demo/B.json` to see the finding reopen.
+
+Press `Ctrl+C` in the server window when you're done.
+
+The startup script uses the dependencies included in `offline/windows-x64/`, creates a local `.venv`, runs the tests, and starts the server.
+
+The offline setup is intended for standard Windows x64 CPython 3.13. Wheel compatibility has been checked, but the script hasn't been tested on a native Windows machine yet.
+
+You can also set everything up manually using the commands below.
 
 ## Windows PowerShell
 
-解压到可写文件夹，在包含 pyproject.toml 的项目根目录打开终端。需安装 64 位 Python 3.13，以下通用 pip 安装命令首次运行需要网络。无需激活虚拟环境。使用本机支持硬链接的文件系统，例如 NTFS。
+Extract the project somewhere you have write access and open PowerShell in the folder containing `pyproject.toml`.
+
+You'll need Python 3.13 (64-bit) and an internet connection for the initial dependency installation. There's no need to activate the virtual environment manually. Use a local file system that supports hard links, such as NTFS.
 
 ```powershell
 py -3.13 -m venv .venv
@@ -24,14 +42,30 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m finding_desk.cli serve --mode local
 ```
 
-打开 http://127.0.0.1:8765 。选 **Import report**，导入 demo/A.json，看到 4 条记录。重传同一份会显示 Already processed。点击 Checkout 的 Access review，选 **Start work**，再选 **Mark resolved** 并确认。看到 Resolved 变为 1 后，在同目录第二个终端运行以下命令。
+Open http://127.0.0.1:8765 and try the following:
+
+- Click **Import report** and upload `demo/A.json`. You should see 4 findings.
+- Upload the same file again. It should say **Already processed**.
+- Open the Access review finding under Checkout.
+- Click **Start work**, then **Mark resolved** and confirm.
+- Make sure the Resolved count changes to 1.
+
+With the server still running, open another terminal in the same folder and run:
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
 & $py -m finding_desk.cli demo --phase followup
 ```
 
-导入 demo/B.json，检查第一个问题重新打开。再导入 old.json，检查 Ignored 为 1。bad.json 应报第 2 行错误，tie.json 应被异步拒绝。不要用 tests/fixtures 里的固定日期文件做实时重开演示。
+Import `demo/B.json`. The finding you just resolved should reopen.
+
+There are also a few other sample reports you can try:
+
+- `old.json`: An older report that should increase the Ignored count to 1.
+- `bad.json`: An invalid report that should show an error on line 2.
+- `tie.json`: A report that should be rejected during asynchronous processing.
+
+Use the generated demo files for the reopening demo rather than the fixed-date files in `tests/fixtures/`.
 
 ## macOS / Linux
 
@@ -44,30 +78,66 @@ python3.13 -m venv .venv
 .venv/bin/python -m finding_desk.cli serve --mode local
 ```
 
-After resolving the first finding, use a second terminal in this folder.
+Open http://127.0.0.1:8765 and follow the same demo steps as above.
+
+After resolving the first finding, open a second terminal in the project folder and run:
 
 ```sh
 .venv/bin/python -m finding_desk.cli demo --phase followup
 ```
 
-## 数据与退出
+Then import `demo/B.json`.
 
-- 本地模式只监听 127.0.0.1:8765。退出用 Ctrl+C。再次启动只运行 serve 命令，刷新浏览器以更新令牌。本机数据供同一安装的操作者共享。
-- 默认数据库位于 .local/records.sqlite3，原始字节位于 .local/incoming/。可在启动前通过 FD_DATA_DIR 指定新的空目录，维护命令须指向同一目录。不要用网络盘。测试使用独立临时目录。
-- 开始新一轮前先停止进程，将原数据目录和 demo/ 整个移到项目外备份，再运行 start 和 serve。工具不会清空或覆盖现有样例。demo 命令在项目根目录运行，使用 tests/fixtures 作为模板。
-- 仅用合成数据。不要上传真实报告、URL、主机名、账户、令牌或公司资料。不要提交本机数据或 Terraform 计划、状态和凭证。
+## Local Data
 
-## 验收与交接
+The local server only listens on `127.0.0.1:8765`. Use `Ctrl+C` to stop it. To start it again, just run the `serve` command and refresh your browser to get a new token.
 
-本地与模拟服务共 **50 项通过**。只安装 requirements-dev.lock 时运行 39 项，pytest 会跳过云端模拟模块。安装 requirements-mock.lock 后再运行 pytest 可覆盖完整测试。P1 只做代码、模拟与静态检查，未部署。Terraform 根配置验证在当前环境受 provider 套接字权限限制。详见测试报告。
+By default, the project stores data in:
 
-| 想了解什么 | 入口 |
+- `.local/records.sqlite3` — SQLite database
+- `.local/incoming/` — Original uploaded files
+- `demo/` — Generated demo reports
+
+Local data is shared by anyone using the same installation.
+
+You can set `FD_DATA_DIR` before starting the server if you want to use a different empty data directory. Make sure any maintenance commands use the same directory. Avoid using network drives. The tests use their own temporary directories.
+
+If you want to start the demo from scratch, stop the server and move the existing data directory and `demo/` folder somewhere outside the project. Then run the `start` and `serve` commands again.
+
+The demo generator doesn't overwrite existing sample files. Run it from the project root since it uses `tests/fixtures/` as templates.
+
+Please only use synthetic data. Don't upload real vulnerability reports, URLs, hostnames, accounts, tokens, or company information. Local data, Terraform plans, state files, and credentials should not be committed to Git.
+
+## Testing and Current Status
+
+So far, **50 tests have passed** across the local and mocked cloud environments.
+
+With only `requirements-dev.lock` installed, pytest runs 39 tests and skips the cloud mock tests. Install `requirements-mock.lock` and run pytest again for the full test suite.
+
+The P1 cloud implementation has been completed and checked through mock tests and static checks, but it hasn't been deployed to AWS yet.
+
+Terraform validation for the root configuration was limited by provider socket permissions in the current test environment.
+
+More details are available in the testing report below.
+
+## Project Docs
+
+| Topic | Files |
 |---|---|
-| 实际结果与遗留项 | [测试报告](docs/testing.md) · [验收表](docs/acceptance.csv) |
-| 演示步骤与英文讲稿 | [Demo](docs/demo.md) · [重开历史](docs/evidence/reopened.png) · [重复导入](docs/evidence/duplicate.png) |
-| 系统设计 | [Architecture](docs/architecture.md) · [英文架构图](docs/architecture.svg) |
-| 对接与字段 | [API](docs/api.md) · [OpenAPI](docs/openapi.json) · [五条示例](docs/examples.json) |
-| 权限、构建、故障与成本 | [操作手册](docs/runbook.md) · [费用假设](docs/costs.md) |
-| 云端交付 | infra/、dist/api.zip、dist/import.zip、scripts/build.py |
+| Test results and known limitations | [Testing](docs/testing.md), [Acceptance Checklist](docs/acceptance.csv) |
+| Demo walkthrough | [Demo Guide](docs/demo.md), [Reopened Finding](docs/evidence/reopened.png), [Duplicate Import](docs/evidence/duplicate.png) |
+| System design | [Architecture](docs/architecture.md), [Architecture Diagram](docs/architecture.svg) |
+| API and report format | [API](docs/api.md), [OpenAPI](docs/openapi.json), [Examples](docs/examples.json) |
+| Setup, permissions, troubleshooting, and costs | [Runbook](docs/runbook.md), [Cost Estimates](docs/costs.md) |
 
-第三方依赖通过锁文件固定。offline/windows-x64/ 内 wheel 保留各包原始元数据和许可，dist/ 内含 Lambda 所需依赖。Inter 字体许可随网页静态资源分发。Git 忽略构建产物、离线缓存、个人配置与本机数据，完整交付压缩包保留经校验的构建产物。不要对外发布未经确认的内容。
+The AWS infrastructure code is in `infra/`. The Lambda packages are available in `dist/api.zip` and `dist/import.zip`, and the build script is in `scripts/build.py`.
+
+## Dependencies and Build Files
+
+Dependencies are pinned using lock files. The offline Windows wheels include their original package metadata and licenses. The Lambda packages in `dist/` include the dependencies needed to run them.
+
+The Inter font license is included with the web assets.
+
+Build outputs, offline dependency caches, personal configuration, and local data are excluded from Git. The full project archive includes the verified build files for easier setup and testing.
+
+Please review the contents before sharing or publishing the project.
