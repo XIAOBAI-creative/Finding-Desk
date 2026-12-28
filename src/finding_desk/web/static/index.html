@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="csrf-token" content="__TOKEN__" />
+    <title>Finding Desk · Overview</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="/" aria-label="Finding Desk home"
+          ><img alt="" src="/static/mark.svg" width="34" height="36" />Finding
+          Desk</a
+        >
+        <nav>
+          <a aria-current="page" href="#top"><i data-icon="grid"></i>Overview</a
+          ><button id="guide"><i data-icon="book"></i>Demo guide</button>
+        </nav>
+        <div class="right">
+          <span class="mode"><b></b>__MODE__</span
+          ><button class="primary" id="import">
+            <i data-icon="upload"></i>Import report
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="top">
+      <div class="line heading">
+        <h1>Findings overview</h1>
+        <span class="scope">All records</span>
+        <div class="right">
+          <span id="updated"></span
+          ><button
+            id="refresh"
+            class="square"
+            aria-label="Refresh dashboard"
+            title="Refresh"
+          >
+            <i data-icon="refresh"></i>
+          </button>
+        </div>
+      </div>
+      <div role="alert" id="warning" hidden></div>
+      <section id="metrics" aria-label="All records">
+        <article>
+          <div>
+            <h3>Total findings</h3>
+            <strong id="total">–</strong>
+          </div>
+          <span class="tile"><i data-icon="layers"></i></span>
+        </article>
+        <article>
+          <div>
+            <h3>Active</h3>
+            <strong id="active">–</strong>
+          </div>
+          <span class="tile purple"><i data-icon="activity"></i></span>
+        </article>
+        <article>
+          <div>
+            <h3>High &amp; critical</h3>
+            <strong id="urgent">–</strong>
+          </div>
+          <span class="tile coral"><i data-icon="alert"></i></span>
+        </article>
+        <article>
+          <div>
+            <h3>Resolved</h3>
+            <strong id="resolved">–</strong>
+          </div>
+          <span class="tile green"><i data-icon="check"></i></span>
+        </article>
+      </section>
+      <section class="panel trend" aria-labelledby="trendTitle">
+        <div class="line">
+          <h2 id="trendTitle">Activity trend</h2>
+          <span id="range"></span>
+          <div class="right legend">
+            <span>Active</span><span>High &amp; critical</span
+            ><button
+              id="numbers"
+              class="square"
+              aria-label="View trend data"
+              title="View trend data"
+            >
+              <i data-icon="table"></i>
+            </button>
+          </div>
+        </div>
+        <div id="plot"></div>
+      </section>
+      <section class="panel findings" aria-labelledby="findTitle">
+        <div class="line tools">
+          <h2 id="findTitle">Findings</h2>
+          <span id="matches" aria-live="polite"></span>
+          <div class="right filters">
+            <label class="search"
+              ><i data-icon="search"></i
+              ><input
+                type="search"
+                id="query"
+                placeholder="Search findings…"
+                aria-label="Search by ID, application or rule"
+            /></label>
+            <select id="severity" aria-label="Severity">
+              <option value="">All severities</option>
+              <option value="CRITICAL">Critical</option>
+              <option value="HIGH">High</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="LOW">Low</option>
+            </select>
+            <select id="status" aria-label="Status">
+              <option value="">All statuses</option>
+              <option value="OPEN">Open</option>
+              <option value="IN_PROGRESS">In progress</option>
+              <option value="RESOLVED">Resolved</option>
+            </select>
+            <select id="owner" aria-label="Owner">
+              <option value="">All owners</option>
+              <option>team-blue</option>
+              <option>team-green</option>
+              <option>team-gold</option>
+            </select>
+            <button id="clear" hidden>Clear filters</button>
+          </div>
+        </div>
+        <div class="scroll" tabindex="0" aria-label="Findings table">
+          <table>
+            <thead>
+              <tr>
+                <th>Finding</th>
+                <th>Application</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Owner</th>
+                <th>Last seen (UTC)</th>
+                <th aria-label="View"></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="empty" class="blank" hidden></div>
+        <div class="line pager">
+          <span id="page"></span>
+          <div class="right">
+            <button id="prev" class="square" aria-label="Previous page">
+              <i data-icon="left"></i></button
+            ><span id="position"></span
+            ><button id="next" class="square" aria-label="Next page">
+              <i data-icon="right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="guideBox" aria-labelledby="guideTitle">
+      <button class="square close" aria-label="Close">
+        <i data-icon="x"></i>
+      </button>
+      <h2 id="guideTitle">Demo guide</h2>
+      <p>
+        Only synthetic reports are accepted. Start in a fresh data directory to
+        reproduce the example.
+      </p>
+      <ol>
+        <li>
+          Run the following in the project folder.<code
+            >python -m finding_desk.cli demo --phase start</code
+          >
+        </li>
+        <li>
+          Import <b>demo/A.json</b> twice. The second upload returns the
+          original receipt.
+        </li>
+        <li>
+          Open <b>Access review</b> for Checkout. Start work, then mark it
+          resolved.
+        </li>
+        <li>
+          Generate the next reports after resolving the finding.<code
+            >python -m finding_desk.cli demo --phase followup</code
+          >
+        </li>
+        <li>
+          Import <b>B.json</b> to reopen the finding. Import <b>old.json</b> to
+          see the older observation ignored.
+        </li>
+      </ol>
+      <h3>Glossary · 术语对照</h3>
+      <p lang="zh">
+        Finding 记录 · Active 未解决 · High &amp; critical
+        未解决的高危及严重问题 · Open 待处理 · In progress 处理中 · Resolved
+        已解决 · Reopened 重新打开 · Revision 修订号 · Preview 提醒预览
+      </p>
+    </dialog>
+    <dialog id="importBox" aria-labelledby="importTitle">
+      <button class="square close" aria-label="Close">
+        <i data-icon="x"></i>
+      </button>
+      <h2 id="importTitle">Import report</h2>
+      <p>
+        Synthetic reports only. Use one UTF-8 JSON file with 1–25 findings, up
+        to 64 KiB.
+      </p>
+      <label id="drop"
+        ><input id="file" type="file" accept=".json,application/json" /><i
+          data-icon="upload"
+        ></i
+        ><b id="filename">Choose a JSON file</b
+        ><span id="size">or drop it here</span></label
+      >
+      <div id="result" role="status"></div>
+      <div class="line actions">
+        <button class="secondary" id="sample">Demo guide</button
+        ><button class="primary" disabled id="submit">Import report</button>
+      </div>
+    </dialog>
+    <dialog class="drawer" id="detail" aria-labelledby="detailTitle">
+      <button class="square close" aria-label="Close">
+        <i data-icon="x"></i>
+      </button>
+      <span class="overline">Finding details</span>
+      <h2 id="detailTitle"></h2>
+      <div id="info"></div>
+      <div role="status" id="editMsg"></div>
+      <div id="edit"></div>
+      <h3>Activity history</h3>
+      <div id="history"></div>
+      <button class="secondary" id="more">Load more</button>
+    </dialog>
+    <dialog id="dataBox" aria-label="Trend data">
+      <button class="square close" aria-label="Close">
+        <i data-icon="x"></i>
+      </button>
+      <h2>Activity by revision</h2>
+      <div id="values"></div>
+    </dialog>
+  </body>
+</html>

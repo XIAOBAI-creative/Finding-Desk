@@ -1,0 +1,38 @@
+{
+  "assets": {
+    "app-01": {
+      "asset_name": "Checkout",
+      "owner": "team-blue"
+    },
+    "app-02": {
+      "asset_name": "Portal",
+      "owner": "team-blue"
+    },
+    "app-03": {
+      "asset_name": "Reports",
+      "owner": "team-green"
+    },
+    "app-04": {
+      "asset_name": "Archive",
+      "owner": "team-green"
+    },
+    "app-05": {
+      "asset_name": "Catalog",
+      "owner": "team-gold"
+    },
+    "app-06": {
+      "asset_name": "Billing",
+      "owner": "team-gold"
+    }
+  },
+  "rules": {
+    "SIM-01": "权限复核",
+    "SIM-02": "版本复核",
+    "SIM-03": "日志缺项",
+    "SIM-04": "备份检查",
+    "SIM-05": "策略偏差",
+    "SIM-06": "依赖复核",
+    "SIM-07": "配置复核",
+    "SIM-08": "归属核对"
+  }
+}

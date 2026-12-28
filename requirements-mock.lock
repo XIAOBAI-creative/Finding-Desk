@@ -1,0 +1,173 @@
+annotated-doc==0.0.7
+    # via
+    #   -r requirements-dev.lock
+    #   fastapi
+annotated-types==0.9.0
+    # via
+    #   -r requirements-dev.lock
+    #   pydantic
+anyio==4.16.0
+    # via
+    #   -r requirements-dev.lock
+    #   httpx2
+    #   starlette
+boto3==1.40.55
+    # via
+    #   -r requirements-aws.lock
+    #   moto
+botocore==1.40.76
+    # via
+    #   -r requirements-aws.lock
+    #   boto3
+    #   moto
+    #   s3transfer
+certifi==2026.11.20
+    # via requests
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+    # via cryptography
+charset-normalizer==3.5.3
+    # via requests
+click==8.5.1
+    # via
+    #   -r requirements-dev.lock
+    #   uvicorn
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via
+    #   -r requirements-dev.lock
+    #   pytest
+cryptography==51.0.1
+    # via moto
+docker==7.2.0
+    # via moto
+fastapi==0.141.1
+    # via -r requirements-dev.lock
+h11==0.16.0
+    # via
+    #   -r requirements-dev.lock
+    #   httpcore2
+    #   uvicorn
+httpcore2==2.18.2 ; sys_platform != 'emscripten'
+    # via
+    #   -r requirements-dev.lock
+    #   httpx2
+httpx2==2.18.2
+    # via -r requirements-dev.lock
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+    # via
+    #   -r requirements-dev.lock
+    #   httpx2
+idna==3.22
+    # via
+    #   -r requirements-dev.lock
+    #   anyio
+    #   httpx2
+    #   requests
+iniconfig==2.3.1
+    # via
+    #   -r requirements-dev.lock
+    #   pytest
+jinja2==3.1.6
+    # via moto
+jmespath==1.1.0
+    # via
+    #   -r requirements-aws.lock
+    #   boto3
+    #   botocore
+markupsafe==3.0.4
+    # via
+    #   jinja2
+    #   werkzeug
+moto==5.1.15
+    # via -r requirements-mock.in
+packaging==26.4
+    # via
+    #   -r requirements-dev.lock
+    #   pytest
+    #   wheel
+pluggy==1.7.0
+    # via
+    #   -r requirements-dev.lock
+    #   pytest
+py-partiql-parser==0.6.1
+    # via moto
+pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+    # via cffi
+pydantic==2.13.4
+    # via
+    #   -r requirements-dev.lock
+    #   fastapi
+pydantic-core==2.46.4
+    # via
+    #   -r requirements-dev.lock
+    #   pydantic
+pygments==2.21.1
+    # via
+    #   -r requirements-dev.lock
+    #   pytest
+pytest==8.4.2
+    # via -r requirements-dev.lock
+python-dateutil==2.9.0.post0
+    # via
+    #   -r requirements-aws.lock
+    #   botocore
+    #   moto
+pywin32==312 ; sys_platform == 'win32'
+    # via docker
+pyyaml==6.0.5
+    # via
+    #   moto
+    #   responses
+requests==2.34.2
+    # via
+    #   docker
+    #   moto
+    #   responses
+responses==0.26.3
+    # via moto
+s3transfer==0.14.0
+    # via
+    #   -r requirements-aws.lock
+    #   boto3
+setuptools==84.2.1
+    # via -r requirements-dev.lock
+six==1.17.0
+    # via
+    #   -r requirements-aws.lock
+    #   python-dateutil
+starlette==1.11.2
+    # via
+    #   -r requirements-dev.lock
+    #   fastapi
+truststore==0.10.5 ; sys_platform != 'emscripten'
+    # via
+    #   -r requirements-dev.lock
+    #   httpcore2
+    #   httpx2
+typing-extensions==4.16.0
+    # via
+    #   -r requirements-dev.lock
+    #   anyio
+    #   fastapi
+    #   pydantic
+    #   pydantic-core
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   -r requirements-dev.lock
+    #   fastapi
+    #   pydantic
+urllib3==2.8.1
+    # via
+    #   -r requirements-aws.lock
+    #   botocore
+    #   docker
+    #   requests
+    #   responses
+uvicorn==0.52.1
+    # via -r requirements-dev.lock
+werkzeug==3.1.9
+    # via moto
+wheel==0.48.0
+    # via -r requirements-dev.lock
+xmltodict==1.1.1
+    # via moto

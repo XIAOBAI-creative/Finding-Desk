@@ -1,0 +1,406 @@
+{
+  "fixture_sha256": {
+    "A.json": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+    "B.json": "256403586356eb24d772ae4ce72b98b9e520ea0fe3d051e90312e77eb48adfdc",
+    "old.json": "132393bf1a7e6b96e895cbf83c52ec4d558e4cd4216d3e474b6f79b56c0330d9",
+    "bad.json": "ec117e803a32ac177e51048aa143bf6beccc84999ec4906a523561ac7c59652b",
+    "tie.json": "b139c03769e4a603fad9ef07fcb514456c9056ab64a29702911227c952498453"
+  },
+  "steps": [
+    {
+      "test": "T01",
+      "utc": "2026-12-01T09:00:00Z",
+      "action": "GET dashboard",
+      "http": 200,
+      "rev": 0,
+      "summary": {
+        "total": 0,
+        "active": 0,
+        "urgent": 0,
+        "resolved": 0
+      }
+    },
+    {
+      "test": "T02",
+      "utc": "2026-12-01T09:01:00Z",
+      "action": "POST A.json",
+      "http": 202,
+      "rev": 1,
+      "summary": {
+        "total": 4,
+        "active": 4,
+        "urgent": 2,
+        "resolved": 0
+      },
+      "receipt_subset": {
+        "id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+        "state": "COMPLETED",
+        "counts": {
+          "created": 4,
+          "refreshed": 0,
+          "reopened": 0,
+          "ignored": 0
+        },
+        "alert": {
+          "state": "PREVIEW",
+          "count": 2,
+          "ids": [
+            "app-01.SIM-01",
+            "app-02.SIM-03"
+          ]
+        },
+        "finished_at": "2026-12-01T09:01:00Z",
+        "errors": []
+      }
+    },
+    {
+      "test": "T03",
+      "utc": "2026-12-01T09:02:00Z",
+      "action": "POST A.json",
+      "http": 200,
+      "rev": 1,
+      "summary": {
+        "total": 4,
+        "active": 4,
+        "urgent": 2,
+        "resolved": 0
+      },
+      "receipt_subset": {
+        "id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+        "state": "COMPLETED",
+        "counts": {
+          "created": 4,
+          "refreshed": 0,
+          "reopened": 0,
+          "ignored": 0
+        },
+        "alert": {
+          "state": "PREVIEW",
+          "count": 2,
+          "ids": [
+            "app-01.SIM-01",
+            "app-02.SIM-03"
+          ]
+        },
+        "finished_at": "2026-12-01T09:01:00Z",
+        "errors": []
+      }
+    },
+    {
+      "test": "T04",
+      "utc": "2026-12-01T09:15:00Z",
+      "action": "PATCH app-01.SIM-01",
+      "http": 200,
+      "rev": 2,
+      "summary": {
+        "total": 4,
+        "active": 4,
+        "urgent": 2,
+        "resolved": 0
+      },
+      "body": {
+        "status": "IN_PROGRESS",
+        "expected_version": 1
+      },
+      "version": 2
+    },
+    {
+      "test": "T05",
+      "utc": "2026-12-01T09:16:00Z",
+      "action": "PATCH app-01.SIM-01",
+      "http": 409,
+      "rev": 2,
+      "summary": {
+        "total": 4,
+        "active": 4,
+        "urgent": 2,
+        "resolved": 0
+      },
+      "body": {
+        "status": "RESOLVED",
+        "expected_version": 1
+      },
+      "error_code": "VERSION_CONFLICT",
+      "version": 2
+    },
+    {
+      "test": "T06",
+      "utc": "2026-12-01T10:00:00Z",
+      "action": "PATCH app-01.SIM-01",
+      "http": 200,
+      "rev": 3,
+      "summary": {
+        "total": 4,
+        "active": 3,
+        "urgent": 1,
+        "resolved": 1
+      },
+      "body": {
+        "status": "RESOLVED",
+        "expected_version": 2
+      },
+      "version": 3
+    },
+    {
+      "test": "T07",
+      "utc": "2026-12-01T11:01:00Z",
+      "action": "POST B.json",
+      "http": 202,
+      "rev": 4,
+      "summary": {
+        "total": 5,
+        "active": 5,
+        "urgent": 3,
+        "resolved": 0
+      },
+      "receipt_subset": {
+        "id": "256403586356eb24d772ae4ce72b98b9e520ea0fe3d051e90312e77eb48adfdc",
+        "state": "COMPLETED",
+        "counts": {
+          "created": 1,
+          "refreshed": 1,
+          "reopened": 1,
+          "ignored": 0
+        },
+        "alert": {
+          "state": "PREVIEW",
+          "count": 2,
+          "ids": [
+            "app-01.SIM-01",
+            "app-01.SIM-02"
+          ]
+        },
+        "finished_at": "2026-12-01T11:01:00Z",
+        "errors": []
+      }
+    },
+    {
+      "test": "T08",
+      "utc": "2026-12-01T11:02:00Z",
+      "action": "POST old.json",
+      "http": 202,
+      "rev": 4,
+      "summary": {
+        "total": 5,
+        "active": 5,
+        "urgent": 3,
+        "resolved": 0
+      },
+      "receipt_subset": {
+        "id": "132393bf1a7e6b96e895cbf83c52ec4d558e4cd4216d3e474b6f79b56c0330d9",
+        "state": "COMPLETED",
+        "counts": {
+          "created": 0,
+          "refreshed": 0,
+          "reopened": 0,
+          "ignored": 1
+        },
+        "alert": {
+          "state": "NONE",
+          "count": 0,
+          "ids": []
+        },
+        "finished_at": "2026-12-01T11:02:00Z",
+        "errors": []
+      }
+    },
+    {
+      "test": "T09a",
+      "utc": "2026-12-01T12:01:00Z",
+      "action": "POST bad.json",
+      "http": 422,
+      "rev": 4,
+      "summary": {
+        "total": 5,
+        "active": 5,
+        "urgent": 3,
+        "resolved": 0
+      },
+      "error_code": "INVALID_FIELD",
+      "row": 2,
+      "field": "severity",
+      "has_receipt": false
+    },
+    {
+      "test": "T09b",
+      "utc": "2026-12-01T12:02:00Z",
+      "action": "POST tie.json",
+      "http": 202,
+      "rev": 4,
+      "summary": {
+        "total": 5,
+        "active": 5,
+        "urgent": 3,
+        "resolved": 0
+      },
+      "receipt_subset": {
+        "id": "b139c03769e4a603fad9ef07fcb514456c9056ab64a29702911227c952498453",
+        "state": "REJECTED",
+        "counts": null,
+        "alert": {
+          "state": "NONE",
+          "count": 0,
+          "ids": []
+        },
+        "finished_at": "2026-12-01T12:02:00Z"
+      },
+      "receipt_error_code": "TIME_CONFLICT",
+      "row": 1
+    },
+    {
+      "test": "T10",
+      "utc": "2026-12-01T12:03:00Z",
+      "action": "RESTART then GET dashboard",
+      "http": 200,
+      "rev": 4,
+      "summary": {
+        "total": 5,
+        "active": 5,
+        "urgent": 3,
+        "resolved": 0
+      },
+      "team_blue_high": 2
+    }
+  ],
+  "final_dashboard": {
+    "rev": 4,
+    "summary": {
+      "total": 5,
+      "active": 5,
+      "urgent": 3,
+      "resolved": 0
+    },
+    "items": [
+      {
+        "id": "app-01.SIM-01",
+        "asset_id": "app-01",
+        "rule_id": "SIM-01",
+        "asset_name": "Checkout",
+        "owner": "team-blue",
+        "rule_name": "权限复核",
+        "severity": "CRITICAL",
+        "status": "OPEN",
+        "version": 4,
+        "resolved_at": null,
+        "first_seen": "2026-12-01T09:00:00Z",
+        "last_seen": "2026-12-01T11:00:00Z",
+        "last_import_id": "256403586356eb24d772ae4ce72b98b9e520ea0fe3d051e90312e77eb48adfdc"
+      },
+      {
+        "id": "app-01.SIM-02",
+        "asset_id": "app-01",
+        "rule_id": "SIM-02",
+        "asset_name": "Checkout",
+        "owner": "team-blue",
+        "rule_name": "版本复核",
+        "severity": "HIGH",
+        "status": "OPEN",
+        "version": 2,
+        "resolved_at": null,
+        "first_seen": "2026-12-01T09:00:00Z",
+        "last_seen": "2026-12-01T11:00:00Z",
+        "last_import_id": "256403586356eb24d772ae4ce72b98b9e520ea0fe3d051e90312e77eb48adfdc"
+      },
+      {
+        "id": "app-02.SIM-03",
+        "asset_id": "app-02",
+        "rule_id": "SIM-03",
+        "asset_name": "Portal",
+        "owner": "team-blue",
+        "rule_name": "日志缺项",
+        "severity": "HIGH",
+        "status": "OPEN",
+        "version": 1,
+        "resolved_at": null,
+        "first_seen": "2026-12-01T09:00:00Z",
+        "last_seen": "2026-12-01T09:00:00Z",
+        "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05"
+      },
+      {
+        "id": "app-04.SIM-05",
+        "asset_id": "app-04",
+        "rule_id": "SIM-05",
+        "asset_name": "Archive",
+        "owner": "team-green",
+        "rule_name": "策略偏差",
+        "severity": "LOW",
+        "status": "OPEN",
+        "version": 1,
+        "resolved_at": null,
+        "first_seen": "2026-12-01T11:00:00Z",
+        "last_seen": "2026-12-01T11:00:00Z",
+        "last_import_id": "256403586356eb24d772ae4ce72b98b9e520ea0fe3d051e90312e77eb48adfdc"
+      },
+      {
+        "id": "app-03.SIM-04",
+        "asset_id": "app-03",
+        "rule_id": "SIM-04",
+        "asset_name": "Reports",
+        "owner": "team-green",
+        "rule_name": "备份检查",
+        "severity": "LOW",
+        "status": "OPEN",
+        "version": 1,
+        "resolved_at": null,
+        "first_seen": "2026-12-01T09:00:00Z",
+        "last_seen": "2026-12-01T09:00:00Z",
+        "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05"
+      }
+    ],
+    "trend": [
+      {
+        "rev": 1,
+        "at": "2026-12-01T09:01:00Z",
+        "total": 4,
+        "active": 4,
+        "urgent": 2,
+        "resolved": 0
+      },
+      {
+        "rev": 2,
+        "at": "2026-12-01T09:15:00Z",
+        "total": 4,
+        "active": 4,
+        "urgent": 2,
+        "resolved": 0
+      },
+      {
+        "rev": 3,
+        "at": "2026-12-01T10:00:00Z",
+        "total": 4,
+        "active": 3,
+        "urgent": 1,
+        "resolved": 1
+      },
+      {
+        "rev": 4,
+        "at": "2026-12-01T11:01:00Z",
+        "total": 5,
+        "active": 5,
+        "urgent": 3,
+        "resolved": 0
+      }
+    ]
+  },
+  "final_event_kinds_newest_first": {
+    "app-01.SIM-01": [
+      "REOPENED",
+      "RESOLVED",
+      "STARTED",
+      "CREATED"
+    ],
+    "app-01.SIM-02": [
+      "REFRESHED",
+      "CREATED"
+    ],
+    "app-02.SIM-03": [
+      "CREATED"
+    ],
+    "app-03.SIM-04": [
+      "CREATED"
+    ],
+    "app-04.SIM-05": [
+      "CREATED"
+    ]
+  }
+}

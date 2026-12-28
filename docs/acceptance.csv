@@ -1,0 +1,15 @@
+﻿编号,操作,总数 / 未解决 / 紧急 / 已解决,应验证的结果,实施状态,证据与备注
+T01,首次启动,0 / 0 / 0 / 0,rev=0，无趋势点。,本地及模拟通过,rev=0，趋势为空。见 evidence/reference.txt 和 mocked.txt
+T02,上传 A，等待完成,4 / 4 / 2 / 0,rev=1，新增 4，提醒预览 2 条。,本地及模拟通过,202，创建 4，预览 2。见 evidence/reference.txt 和 mocked.txt
+T03,重传相同字节,4 / 4 / 2 / 0,同一回执，无新事件。,本地及模拟通过,200，完整回执未变。见 evidence/reference.txt 和 mocked.txt
+T04,第 1 条开始处理,4 / 4 / 2 / 0,rev=2，版本从 1 到 2。,本地及模拟通过,版本 2，修订 2。见 evidence/reference.txt 和 mocked.txt
+T05,仍用版本 1 解决,4 / 4 / 2 / 0,409，版本和趋势不变。,本地及模拟通过,409 VERSION_CONFLICT，仍为版本 2。见 evidence/reference.txt 和 mocked.txt
+T06,用版本 2 解决,4 / 3 / 1 / 1,rev=3，版本 3。,本地及模拟通过,版本 3，解决 1。见 evidence/reference.txt 和 mocked.txt
+T07,上传 B,5 / 5 / 3 / 0,rev=4，重开、刷新、新增各 1，提醒 2 条。,本地及模拟通过,重开、更新、新建各 1，预览 2。见 evidence/reference.txt 和 mocked.txt
+T08,上传 old,5 / 5 / 3 / 0,忽略 1，版本不回退。,本地及模拟通过,忽略 1，修订未变。见 evidence/reference.txt 和 mocked.txt
+T09,上传 bad、tie,5 / 5 / 3 / 0,分别返回 422 和异步拒绝，rev 仍为 4。,本地及模拟通过,422 第 2 行及 REJECTED / TIME_CONFLICT 第 1 行。见 evidence/reference.txt 和 mocked.txt
+T10,刷新并重启,5 / 5 / 3 / 0,首条版本 4，共 4 个趋势点。team-blue 下 HIGH 恰为 2 条。,本地及模拟通过,重启，首条 v4，4 个趋势点，team-blue HIGH 2 条。见 evidence/reference.txt 和 mocked.txt
+T11,并发与回滚,独立场景,模拟同一个创建事件交付两次和两个消费者并发处理。回执唯一，无重复事件。两人用同一版本改状态时仅一个成功。事务失败不能留下部分记录。,本地及模拟通过,SQLite 并发、触发器中止回滚，模拟重复 S3 事件、DynamoDB 竞争和重算。见 tests/test_local.py 和 test_cloud.py
+T12,格式、时间和分页,独立场景,测试超限、未知字段、空数组、重复键、错误时间、重复记录、非法状态。事件超 20 条时翻页无重漏。新批次观测时间在 last_seen 与 resolved_at 之间不得重开。,本地通过,格式、冲突和时间边界，46 个事件分三页，最近 30 趋势。见 tests/test_local.py
+T13,故障及权限,独立场景,模拟通知失败、写入后重启及云凭证过期。数据仍可查，页面显示真实结果。P1 验证匿名访问遭拒、签名成功、事件入库、日志可查及未授权发送被拦截。,本地及模拟通过，真实云端未执行,重启补处理、SDK 发送失败与过期凭证、刷新保留上次数据。真实 IAM、日志与投递待授权。见 evidence/recovery.txt
+T14,云端重做主线,独立场景,P1 用动态时间重做 T01–T10，名称和指标与 P0 一致。仅经授权实测邮件。端到端等待超过 60 秒记超时并留证，不当作已失败的导入重新发起。,仅模拟通过，真实云端未执行,动态时间走完签名代理和模拟 Lambda、S3、DynamoDB 主线。见 evidence/mocked.txt

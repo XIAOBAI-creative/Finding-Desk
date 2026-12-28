@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="672" viewBox="0 0 1120 672" role="img" aria-labelledby="title desc">
+<title id="title">Finding Desk architecture</title><desc id="desc">A shared loopback UI selects either a local SQLite worker or a signed dev API backed by S3, two Lambdas and DynamoDB. Notifications are optional.</desc>
+<defs>
+<style>
+text{font-family:Inter,Arial,sans-serif;fill:#192942;font-size:15px} .small{font-size:13px;fill:#50647e} .title{font-size:28px;font-weight:bold} .section{font-size:16px;letter-spacing:1px;fill:#3160db;font-weight:bold} .box{fill:white;stroke:#ccd9ee;stroke-width:1.4} .flow{fill:none;stroke:#5472aa;stroke-width:1.8;marker-end:url(#arrow)} .cap{font-weight:bold;font-size:16px}
+</style><marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#5472aa"/></marker>
+</defs>
+<rect width="1120" height="672" rx="16" fill="#f5f8fd"/>
+<text x="34" y="48" class="title">Finding Desk</text><text x="252" y="47" class="small">One browser interface  /  Two isolated data stores  /  Synthetic data only</text>
+<rect class="box" x="34" y="78" width="1052" height="80" rx="12"/>
+<text x="56" y="111" class="cap">Browser</text><text x="56" y="134" class="small">HTML · CSS · JavaScript</text>
+<path class="flow" d="M246 118H319"/>
+<text x="347" y="111" class="cap">FastAPI on 127.0.0.1:8765</text><text x="347" y="134" class="small">Host + Origin checks · CSRF token · Five fixed routes</text>
+<text x="771" y="111" class="cap">Shared Python domain</text><text x="771" y="134" class="small">Validate · Merge · Transition · Count</text>
+<rect x="34" y="193" width="385" height="432" rx="14" fill="#e9f0ff"/>
+<rect x="443" y="193" width="643" height="432" rx="14" fill="#e9f0ff"/>
+<path class="flow" d="M370 158V175H228V193M590 158V175H760V193"/>
+<text class="section" x="56" y="227">P0   LOCAL</text><text class="small" x="260" y="226">Default · Offline</text>
+<text class="section" x="466" y="227">P1   AWS DEV</text><text class="small" x="818" y="226">Opt-in · No live deployment</text>
+<g text-anchor="middle">
+<rect class="box" x="57" y="250" width="338" height="77" rx="10"/>
+<text x="226" y="281" class="cap">Local file store</text><text x="226" y="304" class="small">Atomic create by SHA-256 digest</text>
+<path class="flow" d="M226 327V375"/>
+<rect class="box" x="57" y="375" width="338" height="77" rx="10"/>
+<text x="226" y="406" class="cap">Single worker</text><text x="226" y="429" class="small">Recheck bytes · Resume pending files</text>
+<path class="flow" d="M226 452V500"/>
+<rect class="box" x="57" y="500" width="338" height="96" rx="10"/>
+<text x="226" y="530" class="cap">SQLite</text><text x="226" y="553" class="small">BEGIN IMMEDIATE · One commit</text><text x="226" y="574" class="small">Receipt includes alert preview</text>
+<rect class="box" x="466" y="250" width="272" height="77" rx="10"/>
+<text x="602" y="281" class="cap">SigV4 → HTTP API</text><text x="602" y="304" class="small">Temporary profile · AWS_IAM</text>
+<path class="flow" d="M738 289H792"/>
+<rect class="box" x="792" y="250" width="270" height="77" rx="10"/>
+<text x="927" y="281" class="cap">API Lambda</text><text x="927" y="304" class="small">Validate · Query · Change status</text>
+<path class="flow" d="M862 327V348H602V375"/>
+<text x="720" y="343" class="small">Create if absent</text>
+<rect class="box" x="466" y="375" width="272" height="77" rx="10"/>
+<text x="602" y="406" class="cap">Private S3 bucket</text><text x="602" y="429" class="small">incoming/*.json · 7-day lifecycle</text>
+<path class="flow" d="M602 452V500"/>
+<text x="676" y="480" class="small">ObjectCreated</text>
+<rect class="box" x="466" y="500" width="272" height="96" rx="10"/>
+<text x="602" y="530" class="cap">Import Lambda</text><text x="602" y="553" class="small">Revalidate · Build atomic write</text><text x="602" y="574" class="small">Claim alert once after commit</text>
+<path class="flow" d="M927 327V375M738 536H764V418H792"/>
+<rect class="box" x="792" y="375" width="270" height="77" rx="10"/>
+<text x="927" y="406" class="cap">DynamoDB</text><text x="927" y="429" class="small">Revision check · Atomic transaction</text>
+<path class="flow" d="M738 568H792" stroke-dasharray="4 4"/>
+<rect class="box" x="792" y="500" width="270" height="96" rx="10"/>
+<text x="927" y="531" class="cap">Optional SNS</text><text x="927" y="553" class="small">Disabled by default</text><text x="927" y="574" class="small">No automatic subscription</text>
+</g>
+<text x="34" y="651" class="small">Both stores hold current findings, events, receipts and revision points. CloudWatch collects Lambda logs and metrics in AWS mode.</text>
+</svg>

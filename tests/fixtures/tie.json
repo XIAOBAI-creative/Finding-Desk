@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-01T11:00:00Z",
+  "findings": [
+    {"asset_id":"app-01","rule_id":"SIM-02","severity":"LOW"}
+  ]
+}

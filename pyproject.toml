@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finding-desk"
+version = "1.0.0"
+description = "Local-first workflow for synthetic findings"
+requires-python = ">=3.13,<3.14"
+dependencies = ["fastapi==0.141.1", "uvicorn==0.52.1", "pydantic==2.13.4"]
+
+[project.scripts]
+finding-desk = "finding_desk.cli:main"
+
+[tool.setuptools.package-data]
+"finding_desk.domain" = ["catalog.json"]
+"finding_desk.web" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E9", "F", "I"]
