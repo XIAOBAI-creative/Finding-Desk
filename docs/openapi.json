@@ -1,0 +1,1174 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Finding Desk",
+    "version": "1.0.0",
+    "description": "Loopback interface in Local and AWS proxy mode. GET / supplies the csrf-token meta tag."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765"
+    }
+  ],
+  "paths": {
+    "/api/v1/imports": {
+      "post": {
+        "operationId": "upload",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "http://127.0.0.1:8765"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success or existing final receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                },
+                "example": {
+                  "id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+                  "state": "COMPLETED",
+                  "finished_at": "2026-12-01T09:01:00Z",
+                  "counts": {
+                    "created": 4,
+                    "refreshed": 0,
+                    "reopened": 0,
+                    "ignored": 0
+                  },
+                  "errors": [],
+                  "alert": {
+                    "state": "PREVIEW",
+                    "count": 2,
+                    "ids": [
+                      "app-01.SIM-01",
+                      "app-02.SIM-03"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error, including gateway errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Stored, processing pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pending"
+                },
+                "example": {
+                  "id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+                  "state": "PENDING"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Report"
+              },
+              "example": {
+                "schema_version": 1,
+                "observed_at": "2026-12-01T09:00:00Z",
+                "findings": [
+                  {
+                    "asset_id": "app-01",
+                    "rule_id": "SIM-01",
+                    "severity": "CRITICAL"
+                  },
+                  {
+                    "asset_id": "app-01",
+                    "rule_id": "SIM-02",
+                    "severity": "MEDIUM"
+                  },
+                  {
+                    "asset_id": "app-02",
+                    "rule_id": "SIM-03",
+                    "severity": "HIGH"
+                  },
+                  {
+                    "asset_id": "app-03",
+                    "rule_id": "SIM-04",
+                    "severity": "LOW"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}": {
+      "get": {
+        "operationId": "receipt",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success or existing final receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Import"
+                },
+                "example": {
+                  "id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+                  "state": "COMPLETED",
+                  "finished_at": "2026-12-01T09:01:00Z",
+                  "counts": {
+                    "created": 4,
+                    "refreshed": 0,
+                    "reopened": 0,
+                    "ignored": 0
+                  },
+                  "errors": [],
+                  "alert": {
+                    "state": "PREVIEW",
+                    "count": 2,
+                    "ids": [
+                      "app-01.SIM-01",
+                      "app-02.SIM-03"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error, including gateway errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard": {
+      "get": {
+        "operationId": "overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success or existing final receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                },
+                "example": {
+                  "rev": 2,
+                  "summary": {
+                    "total": 4,
+                    "active": 4,
+                    "urgent": 2,
+                    "resolved": 0
+                  },
+                  "items": [
+                    {
+                      "id": "app-01.SIM-01",
+                      "asset_id": "app-01",
+                      "rule_id": "SIM-01",
+                      "severity": "CRITICAL",
+                      "first_seen": "2026-12-01T09:00:00Z",
+                      "last_seen": "2026-12-01T09:00:00Z",
+                      "status": "IN_PROGRESS",
+                      "version": 2,
+                      "resolved_at": null,
+                      "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+                      "asset_name": "Checkout",
+                      "owner": "team-blue",
+                      "rule_name": "权限复核"
+                    },
+                    {
+                      "id": "app-02.SIM-03",
+                      "asset_id": "app-02",
+                      "rule_id": "SIM-03",
+                      "severity": "HIGH",
+                      "first_seen": "2026-12-01T09:00:00Z",
+                      "last_seen": "2026-12-01T09:00:00Z",
+                      "status": "OPEN",
+                      "version": 1,
+                      "resolved_at": null,
+                      "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+                      "asset_name": "Portal",
+                      "owner": "team-blue",
+                      "rule_name": "日志缺项"
+                    },
+                    {
+                      "id": "app-01.SIM-02",
+                      "asset_id": "app-01",
+                      "rule_id": "SIM-02",
+                      "severity": "MEDIUM",
+                      "first_seen": "2026-12-01T09:00:00Z",
+                      "last_seen": "2026-12-01T09:00:00Z",
+                      "status": "OPEN",
+                      "version": 1,
+                      "resolved_at": null,
+                      "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+                      "asset_name": "Checkout",
+                      "owner": "team-blue",
+                      "rule_name": "版本复核"
+                    },
+                    {
+                      "id": "app-03.SIM-04",
+                      "asset_id": "app-03",
+                      "rule_id": "SIM-04",
+                      "severity": "LOW",
+                      "first_seen": "2026-12-01T09:00:00Z",
+                      "last_seen": "2026-12-01T09:00:00Z",
+                      "status": "OPEN",
+                      "version": 1,
+                      "resolved_at": null,
+                      "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+                      "asset_name": "Reports",
+                      "owner": "team-green",
+                      "rule_name": "备份检查"
+                    }
+                  ],
+                  "trend": [
+                    {
+                      "rev": 1,
+                      "at": "2026-12-01T09:01:00Z",
+                      "total": 4,
+                      "active": 4,
+                      "urgent": 2,
+                      "resolved": 0
+                    },
+                    {
+                      "rev": 2,
+                      "at": "2026-12-01T09:15:00Z",
+                      "total": 4,
+                      "active": 4,
+                      "urgent": 2,
+                      "resolved": 0
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error, including gateway errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/findings/{fid}": {
+      "patch": {
+        "operationId": "patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "fid",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^app-[0-9]{2}\\.SIM-[0-9]{2}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "http://127.0.0.1:8765"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success or existing final receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                },
+                "example": {
+                  "id": "app-01.SIM-01",
+                  "asset_id": "app-01",
+                  "rule_id": "SIM-01",
+                  "severity": "CRITICAL",
+                  "first_seen": "2026-12-01T09:00:00Z",
+                  "last_seen": "2026-12-01T09:00:00Z",
+                  "status": "IN_PROGRESS",
+                  "version": 2,
+                  "resolved_at": null,
+                  "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+                  "asset_name": "Checkout",
+                  "owner": "team-blue",
+                  "rule_name": "权限复核"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error, including gateway errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Patch"
+              },
+              "example": {
+                "status": "IN_PROGRESS",
+                "expected_version": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/findings/{fid}/events": {
+      "get": {
+        "operationId": "events",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "fid",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^app-[0-9]{2}\\.SIM-[0-9]{2}$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999999999
+            },
+            "description": "Exclusive version cursor. Newest first."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success or existing final receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                },
+                "example": {
+                  "id": "app-01.SIM-01",
+                  "events": [
+                    {
+                      "version": 2,
+                      "kind": "STARTED",
+                      "at": "2026-12-01T09:15:00Z",
+                      "actor": "operator",
+                      "before": {
+                        "status": "OPEN",
+                        "severity": "CRITICAL"
+                      },
+                      "after": {
+                        "status": "IN_PROGRESS",
+                        "severity": "CRITICAL"
+                      },
+                      "import_id": null
+                    },
+                    {
+                      "version": 1,
+                      "kind": "CREATED",
+                      "at": "2026-12-01T09:01:00Z",
+                      "actor": "importer",
+                      "before": null,
+                      "after": {
+                        "status": "OPEN",
+                        "severity": "CRITICAL"
+                      },
+                      "import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05"
+                    }
+                  ],
+                  "next_before": null
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error, including gateway errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Report": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "maximum": 1,
+            "minimum": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "maxItems": 25,
+            "minItems": 1,
+            "title": "Findings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "schema_version",
+          "observed_at",
+          "findings"
+        ],
+        "title": "Report",
+        "type": "object",
+        "description": "One synthetic report. Maximum 65536 UTF-8 bytes. No BOM, duplicate keys, fractional schema version, future times or repeated asset/rule pairs."
+      },
+      "Finding": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "enum": [
+              "app-01",
+              "app-02",
+              "app-03",
+              "app-04",
+              "app-05",
+              "app-06"
+            ]
+          },
+          "rule_id": {
+            "type": "string",
+            "enum": [
+              "SIM-01",
+              "SIM-02",
+              "SIM-03",
+              "SIM-04",
+              "SIM-05",
+              "SIM-06",
+              "SIM-07",
+              "SIM-08"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ],
+            "title": "Severity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id",
+          "rule_id",
+          "severity"
+        ],
+        "title": "Finding",
+        "type": "object"
+      },
+      "Patch": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "OPEN",
+              "IN_PROGRESS",
+              "RESOLVED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "expected_version"
+        ],
+        "title": "Patch",
+        "type": "object"
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "row": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "field",
+          "row"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/Problem"
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "Pending": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "finished_at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              "alert": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "NONE",
+                      "PREVIEW",
+                      "READY",
+                      "SENDING",
+                      "SENT",
+                      "FAILED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^app-[0-9]{2}\\.SIM-[0-9]{2}$"
+                    },
+                    "maxItems": 25
+                  }
+                },
+                "required": [
+                  "state",
+                  "count",
+                  "ids"
+                ],
+                "additionalProperties": false
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "COMPLETED"
+                ]
+              },
+              "counts": {
+                "type": "object",
+                "properties": {
+                  "created": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "refreshed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reopened": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ignored": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "created",
+                  "refreshed",
+                  "reopened",
+                  "ignored"
+                ],
+                "additionalProperties": false
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "finished_at",
+              "alert",
+              "state",
+              "counts",
+              "errors"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "finished_at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              "alert": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "NONE",
+                      "PREVIEW",
+                      "READY",
+                      "SENDING",
+                      "SENT",
+                      "FAILED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^app-[0-9]{2}\\.SIM-[0-9]{2}$"
+                    },
+                    "maxItems": 25
+                  }
+                },
+                "required": [
+                  "state",
+                  "count",
+                  "ids"
+                ],
+                "additionalProperties": false
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "REJECTED"
+                ]
+              },
+              "counts": {
+                "type": "null"
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "maxItems": 5,
+                "minItems": 1
+              }
+            },
+            "required": [
+              "id",
+              "finished_at",
+              "alert",
+              "state",
+              "counts",
+              "errors"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Import": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Pending"
+          },
+          {
+            "$ref": "#/components/schemas/Receipt"
+          }
+        ]
+      },
+      "Record": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^app-[0-9]{2}\\.SIM-[0-9]{2}$"
+          },
+          "asset_id": {
+            "type": "string"
+          },
+          "asset_name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "rule_id": {
+            "type": "string"
+          },
+          "rule_name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "IN_PROGRESS",
+              "RESOLVED"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "first_seen": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "last_seen": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_import_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "asset_id",
+          "asset_name",
+          "owner",
+          "rule_id",
+          "rule_name",
+          "status",
+          "severity",
+          "version",
+          "first_seen",
+          "last_seen",
+          "resolved_at",
+          "last_import_id"
+        ],
+        "additionalProperties": false
+      },
+      "Dashboard": {
+        "type": "object",
+        "properties": {
+          "rev": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "active": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "urgent": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "resolved": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "total",
+              "active",
+              "urgent",
+              "resolved"
+            ],
+            "additionalProperties": false
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            },
+            "maxItems": 48
+          },
+          "trend": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rev": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "active": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "urgent": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "resolved": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "rev",
+                "at",
+                "total",
+                "active",
+                "urgent",
+                "resolved"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 30
+          }
+        },
+        "required": [
+          "rev",
+          "summary",
+          "items",
+          "trend"
+        ],
+        "additionalProperties": false
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "CREATED",
+              "REFRESHED",
+              "REOPENED",
+              "STARTED",
+              "RESOLVED"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "enum": [
+              "operator",
+              "importer"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "OPEN",
+                      "IN_PROGRESS",
+                      "RESOLVED"
+                    ]
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": [
+                      "LOW",
+                      "MEDIUM",
+                      "HIGH",
+                      "CRITICAL"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "severity"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "after": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "OPEN",
+                  "IN_PROGRESS",
+                  "RESOLVED"
+                ]
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "severity"
+            ],
+            "additionalProperties": false
+          },
+          "import_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "version",
+          "kind",
+          "actor",
+          "at",
+          "before",
+          "after",
+          "import_id"
+        ],
+        "additionalProperties": false
+      },
+      "History": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^app-[0-9]{2}\\.SIM-[0-9]{2}$"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "maxItems": 20
+          },
+          "next_before": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "events",
+          "next_before"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "csrf": {
+        "type": "apiKey",
+        "name": "X-CSRF-Token",
+        "in": "header"
+      }
+    }
+  }
+}

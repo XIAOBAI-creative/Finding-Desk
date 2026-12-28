@@ -1,0 +1,218 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/v1/imports",
+    "status": 202,
+    "response": {
+      "id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+      "state": "PENDING"
+    },
+    "request": {
+      "schema_version": 1,
+      "observed_at": "2026-12-01T09:00:00Z",
+      "findings": [
+        {
+          "asset_id": "app-01",
+          "rule_id": "SIM-01",
+          "severity": "CRITICAL"
+        },
+        {
+          "asset_id": "app-01",
+          "rule_id": "SIM-02",
+          "severity": "MEDIUM"
+        },
+        {
+          "asset_id": "app-02",
+          "rule_id": "SIM-03",
+          "severity": "HIGH"
+        },
+        {
+          "asset_id": "app-03",
+          "rule_id": "SIM-04",
+          "severity": "LOW"
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/imports/cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+    "status": 200,
+    "response": {
+      "id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+      "state": "COMPLETED",
+      "finished_at": "2026-12-01T09:01:00Z",
+      "counts": {
+        "created": 4,
+        "refreshed": 0,
+        "reopened": 0,
+        "ignored": 0
+      },
+      "errors": [],
+      "alert": {
+        "state": "PREVIEW",
+        "count": 2,
+        "ids": [
+          "app-01.SIM-01",
+          "app-02.SIM-03"
+        ]
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/dashboard",
+    "status": 200,
+    "response": {
+      "rev": 2,
+      "summary": {
+        "total": 4,
+        "active": 4,
+        "urgent": 2,
+        "resolved": 0
+      },
+      "items": [
+        {
+          "id": "app-01.SIM-01",
+          "asset_id": "app-01",
+          "rule_id": "SIM-01",
+          "severity": "CRITICAL",
+          "first_seen": "2026-12-01T09:00:00Z",
+          "last_seen": "2026-12-01T09:00:00Z",
+          "status": "IN_PROGRESS",
+          "version": 2,
+          "resolved_at": null,
+          "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+          "asset_name": "Checkout",
+          "owner": "team-blue",
+          "rule_name": "权限复核"
+        },
+        {
+          "id": "app-02.SIM-03",
+          "asset_id": "app-02",
+          "rule_id": "SIM-03",
+          "severity": "HIGH",
+          "first_seen": "2026-12-01T09:00:00Z",
+          "last_seen": "2026-12-01T09:00:00Z",
+          "status": "OPEN",
+          "version": 1,
+          "resolved_at": null,
+          "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+          "asset_name": "Portal",
+          "owner": "team-blue",
+          "rule_name": "日志缺项"
+        },
+        {
+          "id": "app-01.SIM-02",
+          "asset_id": "app-01",
+          "rule_id": "SIM-02",
+          "severity": "MEDIUM",
+          "first_seen": "2026-12-01T09:00:00Z",
+          "last_seen": "2026-12-01T09:00:00Z",
+          "status": "OPEN",
+          "version": 1,
+          "resolved_at": null,
+          "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+          "asset_name": "Checkout",
+          "owner": "team-blue",
+          "rule_name": "版本复核"
+        },
+        {
+          "id": "app-03.SIM-04",
+          "asset_id": "app-03",
+          "rule_id": "SIM-04",
+          "severity": "LOW",
+          "first_seen": "2026-12-01T09:00:00Z",
+          "last_seen": "2026-12-01T09:00:00Z",
+          "status": "OPEN",
+          "version": 1,
+          "resolved_at": null,
+          "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+          "asset_name": "Reports",
+          "owner": "team-green",
+          "rule_name": "备份检查"
+        }
+      ],
+      "trend": [
+        {
+          "rev": 1,
+          "at": "2026-12-01T09:01:00Z",
+          "total": 4,
+          "active": 4,
+          "urgent": 2,
+          "resolved": 0
+        },
+        {
+          "rev": 2,
+          "at": "2026-12-01T09:15:00Z",
+          "total": 4,
+          "active": 4,
+          "urgent": 2,
+          "resolved": 0
+        }
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/findings/app-01.SIM-01",
+    "status": 200,
+    "response": {
+      "id": "app-01.SIM-01",
+      "asset_id": "app-01",
+      "rule_id": "SIM-01",
+      "severity": "CRITICAL",
+      "first_seen": "2026-12-01T09:00:00Z",
+      "last_seen": "2026-12-01T09:00:00Z",
+      "status": "IN_PROGRESS",
+      "version": 2,
+      "resolved_at": null,
+      "last_import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05",
+      "asset_name": "Checkout",
+      "owner": "team-blue",
+      "rule_name": "权限复核"
+    },
+    "request": {
+      "status": "IN_PROGRESS",
+      "expected_version": 1
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/findings/app-01.SIM-01/events",
+    "status": 200,
+    "response": {
+      "id": "app-01.SIM-01",
+      "events": [
+        {
+          "version": 2,
+          "kind": "STARTED",
+          "at": "2026-12-01T09:15:00Z",
+          "actor": "operator",
+          "before": {
+            "status": "OPEN",
+            "severity": "CRITICAL"
+          },
+          "after": {
+            "status": "IN_PROGRESS",
+            "severity": "CRITICAL"
+          },
+          "import_id": null
+        },
+        {
+          "version": 1,
+          "kind": "CREATED",
+          "at": "2026-12-01T09:01:00Z",
+          "actor": "importer",
+          "before": null,
+          "after": {
+            "status": "OPEN",
+            "severity": "CRITICAL"
+          },
+          "import_id": "cee9e57ae3b772f3b77365c9c6d76427aa3683a47f53c3d1ed75e4e27fc38f05"
+        }
+      ],
+      "next_before": null
+    }
+  }
+]

@@ -1,0 +1,4 @@
+Finding Desk (local)  http://127.0.0.1:8765
+Elapsed 60.1s, 29 polls and 1 POST
+PASS: refresh without resubmit and stale writer sees version 2
+PASS: simulated credential error retains time and four records

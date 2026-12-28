@@ -1,0 +1,68 @@
+demo/A.json 2026-12-28T07:53:41Z
+demo/old.json 2026-12-28T06:53:41Z
+Finding Desk (local)  http://127.0.0.1:8765
+[0, 0, 0, 0]
+A Import complete
+4
+Created
+0
+Refreshed
+0
+Reopened
+0
+Ignored
+Alert · Preview (2)
+app-01.SIM-01 · app-02.SIM-03
+[4, 4, 2, 0]
+A Already processed
+
+Original receipt · No changes made.
+
+4
+Created
+0
+Refreshed
+0
+Reopened
+0
+Ignored
+Alert · Preview (2)
+app-01.SIM-01 · app-02.SIM-03
+[4, 3, 1, 1]
+demo/B.json 2026-12-28T09:53:54Z
+demo/tie.json 2026-12-28T09:53:54Z
+demo/bad.json 2026-12-28T09:53:54Z
+B Import complete
+1
+Created
+1
+Refreshed
+1
+Reopened
+0
+Ignored
+Alert · Preview (2)
+app-01.SIM-01 · app-01.SIM-02
+[5, 5, 3, 0]
+old Import complete
+0
+Created
+0
+Refreshed
+0
+Reopened
+1
+Ignored
+Alert · None (0)
+[5, 5, 3, 0]
+bad Upload error
+
+INVALID_FIELD · Check required fields, types and allowed values. · severity · Row 2
+tie Report rejected
+
+TIME_CONFLICT · Row 1 · Different severity at the same observation time.
+
+Alert · None (0)
+[5, 5, 3, 0]
+[5, 5, 3, 0]
+Browser flow passed
